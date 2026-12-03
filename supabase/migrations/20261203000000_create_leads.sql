@@ -11,3 +11,5 @@ create table public.leads (
 
 create unique index leads_site_email_country_key
   on public.leads (site, email, coalesce(country_code, ''));
+
+revoke all on public.leads from anon, authenticated;
