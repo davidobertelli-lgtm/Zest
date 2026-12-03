@@ -9,7 +9,10 @@
     "typecheck": "tsc -p . && deno check supabase/functions/api/index.ts",
     "lint": "oxlint",
     "format": "oxfmt",
-    "generate:client": "bun scripts/generate-client.ts"
+    "format:check": "oxfmt --check",
+    "generate:client": "bun scripts/generate-client.ts",
+    "check:client": "sh scripts/check-client.sh",
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@hono/zod-openapi": "1.6.3",
