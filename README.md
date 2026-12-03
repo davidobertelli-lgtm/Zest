@@ -14,7 +14,7 @@ bun run typecheck
 bun run lint
 ```
 
-`bun run generate:client` rewrites `client/openapi.json` and `client/schema.d.ts` from the route schemas. Commit the result.
+`bun run generate:client` rewrites `client/openapi.json` and `client/schema.d.ts` from the route schemas. Commit the result. Consumers use `openapi-fetch` with `baseUrl` set to `https://<ref>.supabase.co/functions/v1`; spec paths start with `/api`.
 
 ## Deploy
 
