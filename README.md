@@ -18,11 +18,13 @@ bun run lint
 
 ## Deploy
 
+The Supabase CLI is a devDependency, so run it through `bunx`. On CLI 3.x, `db push` targets the local database unless `--remote` is passed.
+
 ```bash
-supabase link --project-ref <ref>
-supabase db push
-supabase secrets set ALLOWED_ORIGINS=https://example.com LEAD_SITES=zest-esim
-supabase functions deploy api
+bunx supabase link --project-ref <ref>
+bunx supabase db push --remote
+bunx supabase secrets set ALLOWED_ORIGINS=https://example.com LEAD_SITES=zest-esim
+bunx supabase functions deploy api
 ```
 
 The function reads `SUPABASE_DB_URL` (provided by Supabase), `ALLOWED_ORIGINS` and `LEAD_SITES` (comma-separated).

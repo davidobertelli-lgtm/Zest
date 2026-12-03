@@ -17,7 +17,6 @@ const validLead = {
   countryCode: "PT",
   source: "teaser",
   locale: "en-US",
-  elapsedMs: 5000,
 };
 
 const postLead = (body: unknown, headers: Record<string, string> = {}) =>
@@ -72,11 +71,11 @@ describe("POST /api/v1/leads", () => {
     expect(await leads()).toHaveLength(0);
   });
 
-  it("accepts but discards a submission sent too quickly", async () => {
-    const res = await postLead({ ...validLead, elapsedMs: 1999 });
+  it("ignores an elapsedMs field from older clients", async () => {
+    const res = await postLead({ ...validLead, elapsedMs: 0 });
 
     expect(res.status).toBe(202);
-    expect(await leads()).toHaveLength(0);
+    expect(await leads()).toHaveLength(1);
   });
 
   it("rejects an invalid email", async () => {

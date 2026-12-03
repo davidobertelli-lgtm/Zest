@@ -59,17 +59,11 @@
           "company": {
             "type": "string",
             "description": "Honeypot. Leave empty."
-          },
-          "elapsedMs": {
-            "type": "integer",
-            "minimum": 0,
-            "description": "Milliseconds from form render to submit."
           }
         },
         "required": [
           "site",
-          "email",
-          "elapsedMs"
+          "email"
         ]
       }
     },

@@ -35,8 +35,6 @@ export interface components {
             locale?: string;
             /** @description Honeypot. Leave empty. */
             company?: string;
-            /** @description Milliseconds from form render to submit. */
-            elapsedMs: number;
         };
     };
     responses: never;
