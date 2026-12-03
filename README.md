@@ -1,6 +1,6 @@
-# Zest API
+# Zest Platform API
 
-HTTP API for Zest sites. The whole API runs as one Supabase Edge Function named `api`, routed with Hono. Sites call it through the generated OpenAPI client in `client/`.
+HTTP API for Zest sites. The whole API runs as one Supabase Edge Function named `api`, routed with Hono. This follows Supabase's guidance to [prefer a few large functions over many small ones](https://supabase.com/docs/guides/functions/development-tips) and to [route inside one function with Hono](https://supabase.com/docs/guides/functions/routing), with `basePath` set to the function name. Sites call it through the generated OpenAPI client in `client/`.
 
 ## Develop
 
