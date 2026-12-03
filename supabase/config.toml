@@ -1,0 +1,23 @@
+project_id = "zest"
+
+[api]
+enabled = false
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+enabled = false
+
+[storage]
+enabled = false
+
+[realtime]
+enabled = false
+
+[auth]
+enabled = false
+
+[functions.api]
+verify_jwt = false

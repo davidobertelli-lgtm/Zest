@@ -1,0 +1,30 @@
+{
+  "name": "zest",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "test": "vitest run",
+    "typecheck": "tsc -p . && deno check supabase/functions/api/index.ts",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "generate:client": "bun scripts/generate-client.ts"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "1.6.3",
+    "hono": "4.13.23",
+    "postgres": "4.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "openapi-fetch": "^0.17.0",
+    "openapi-typescript": "^7.13.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "supabase": "^3.5.0",
+    "typescript": "5.9",
+    "vitest": "^5.1.2"
+  }
+}
